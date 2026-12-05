@@ -1,5 +1,5 @@
 {
-  "name": "avtoon",
+  "name": "@avtoon/frontend",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -7,7 +7,7 @@
     "build": "next build",
     "start": "next start --port 3010",
     "lint": "eslint",
-    "check": "tsc --NoEmit",
+    "check": "tsc --noEmit",
     "format": "prettier --write ./src",
     "icons": "svgr -d src/components/ui/svgr-icons src/assets/icons"
   },
@@ -26,7 +26,6 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.4.0",
-    "prettier-plugin-tailwindcss": "^0.8.1",
     "tailwindcss": "^4",
     "typescript": "^5"
   }
