@@ -1,15 +1,19 @@
 ## Описание проекта
 
-Это пет-проект на Корпоративный лендинг с B2B-сегментом.
+Пет-проект: B2B-веб-сервис в монорепозитории — корпоративный лендинг, приём структурированных заявок, личный кабинет клиента и рабочее пространство менеджера. Реализован как демонстрация навыков FullStack-разработки.
+
+Структура монорепо:
+
+- `apps/frontend` (`@avtoon/frontend`) — Next.js-клиент; специфичные правила см. в [apps/frontend/AGENTS.md](./apps/frontend/AGENTS.md)
+- `apps/backend` (`@avtoon/backend`) — NestJS API
+- `packages/shared` — общие типы, enum-статусы и схемы валидации
 
 ## Управление задачами
 
-1. **Сначала планирование**: Запиши план в файл `tasks/todo.md` с отмечаемыми пунктами
-2. **Проверка плана**: Зафиксируй изменения перед началом реализации
-3. **Отслеживание прогресса**: Отмечай выполненные пункты по мере продвижения
-4. **Объяснение изменений**: Краткое описание каждого шага
-5. **Документирование результатов**: Добавь раздел обзора в файл `tasks/todo.md`
-6. **Извлечение уроков**: Обнови файл `tasks/lessons.md` после внесения исправлений
+1. **Извлечение уроков**: Дописывай новые выводы **в конец** файлов без перезаписи и удаления старых записей (редактируй или удаляй только явно устаревшее):
+   - `tasks/lessons.md` — краткие однострочные **уроки для агента** (что учитывать в будущих задачах)
+   - `tasks/dev-notes.md` — **заметки для разработчика** (детали изменений, архитектуры и нюансы дальнейшей работы)
+   - **Экономия контекста**: не читай `tasks/lessons.md` и `tasks/dev-notes.md` целиком по умолчанию на старте задачи; дописывай новые записи через append (или читая только последние строки), а критичные постоянные правила переноси кратко в `AGENTS.md`.
 
 ## Основные принципы
 
@@ -19,31 +23,14 @@
 
 ## Технический стек (Tech Stack)
 
-- Next.js 16 (App Router), React 19, TypeScript 5
-- Tailwind CSS v4 (`@import "tailwindcss"`)
-- npm (package-lock.json), ESLint 9 + eslint-config-next
+- **Монорепо и инструменты**: npm workspaces (`package-lock.json`), TypeScript 5, ESLint 9, Prettier + `prettier-plugin-tailwindcss`
+- **Frontend** (`apps/frontend`): Next.js 16 (App Router), React 19, Tailwind CSS v4 (`@import "tailwindcss"`)
+- **Backend** (`apps/backend`): NestJS, PostgreSQL, TypeORM, Swagger (`/api/docs`)
+- **Инфраструктура**: Docker Compose (`frontend`, `backend`, `postgres`)
 
-## Строгие правила кода (Code Standards)
-
-### Server vs Client Components
-
-- По умолчанию все компоненты — **Server Components** (без директивы)
-- `"use client"` добавлять **только** при наличии: хуков (`useState`, `useEffect`), браузерных API, обработчиков событий (`onClick` и т.д.)
-- Никогда не помечать layout'ы и страницы как `"use client"` без крайней необходимости
-- Данные получать в Server Components и передавать пропсами вниз
-
-### Правила типизации TypeScript
+## Строгие правила типизации TypeScript
 
 - **Запрещено**: `any`, `as any`, игнорирование ошибок через `// @ts-ignore`
-- **Обязательно**: явные типы для пропсов компонентов (`interface Props { ... }`)
+- **Обязательно**: строгая типизация входных/выходных данных и DTO
 - Предпочитать `interface` над `type` для объектов
-- Для async Server Components: `Promise<JSX.Element>` или просто возвращаемый тип из функции
 - Использовать `satisfies` вместо `as` где возможно
-
-<!-- BEGIN:nextjs-agent-rules -->
-
-## This is NOT the Next.js you know
-
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in node_modules/next/dist/docs/ before writing any code.
-
-<!-- END:nextjs-agent-rules -->
